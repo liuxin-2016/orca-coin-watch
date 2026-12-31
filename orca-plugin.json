@@ -1,0 +1,27 @@
+{
+  "manifestVersion": 2,
+  "id": "coin-watch",
+  "publisher": "liuxin-2016",
+  "name": "Coin Watch",
+  "version": "0.1.0",
+  "description": "A compact crypto watchlist with USDT spot prices, 24-hour trends, and in-panel alerts.",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/liuxin-2016/orca-coin-watch",
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "coin-watch",
+        "title": "Coin Watch",
+        "icon": "activity",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  }
+}
