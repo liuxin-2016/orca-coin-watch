@@ -3,8 +3,8 @@
   "id": "coin-watch",
   "publisher": "liuxin-2016",
   "name": "Coin Watch",
-  "version": "0.1.0",
-  "description": "A compact crypto watchlist with USDT spot prices, 24-hour trends, and in-panel alerts.",
+  "version": "0.1.1",
+  "description": "Track BTC, ETH, and other spot prices in USDT with 24h changes and trends. Customize your watchlist and get price alerts while the Orca panel is visible.",
   "engines": {
     "orca": ">=1.4.248"
   },
@@ -23,5 +23,17 @@
         "ui": "components"
       }
     ]
-  }
+  },
+  "icon": "assets/icon.webp",
+  "cover": {
+    "path": "assets/watchlist.webp",
+    "alt": "Coin Watch in Orca showing BTC, ETH, and four other assets with spot prices in USDT, 24-hour changes, and mini charts."
+  },
+  "screenshots": [
+    {
+      "path": "assets/watchlist.webp",
+      "alt": "Coin Watch in Orca showing BTC, ETH, and four other assets with spot prices in USDT, 24-hour changes, and mini charts.",
+      "caption": "Live Binance USDT quotes in the Orca watchlist."
+    }
+  ]
 }
