@@ -3,7 +3,7 @@
   "id": "coin-watch",
   "publisher": "liuxin-2016",
   "name": "Coin Watch",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Track Binance spot prices in USDT. Drag coins to reorder the watchlist, open 24-hour line charts and coin details, and set price alerts while Coin Watch is visible.",
   "engines": {
     "orca": ">=1.4.248"
