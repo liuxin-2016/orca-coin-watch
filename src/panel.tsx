@@ -3,13 +3,12 @@ import {
   read, RelativeTime, Row, Select, Separator, set, Stack, Text, plugin,
   type PanelContext
 } from 'orca'
-import { COINS, STARTERS, MAX_WATCH, MAX_ALERTS, isCoin, type Coin } from './catalog'
+import { COINS, MAX_WATCH, MAX_ALERTS, isCoin, type Coin } from './catalog'
 import { evaluateAlerts, parseTarget, type Alert } from './alerts'
 import type { MarketIssue, Quote } from './protocol'
+import { alerts, prices, watch } from './legacy-state'
+import { changeText, priceText, sparkline } from './quote-format'
 
-const watch = atom<Coin[]>('watchlist', STARTERS, { persist: 'plugin' })
-const alerts = atom<Alert[]>('price-alerts', [], { persist: 'plugin' })
-const prices = atom<Quote[]>('last-prices', [], { persist: 'plugin' })
 const query = atom('')
 const isBusy = atom(false)
 const market = atom<{ issue: MarketIssue | null; retryAt: number | null }>({ issue: null, retryAt: null })
@@ -21,36 +20,6 @@ const page = atom<'watch' | 'alerts'>('watch')
 
 const REFRESH_MS = 60_000
 const CLOCK = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' })
-
-/** 使用可读精度格式化 USDT 价格，并保留低价币的有效数字。 */
-function priceText(price: number): string {
-  return new Intl.NumberFormat('en-US', {
-    minimumFractionDigits: price >= 1 ? 2 : 0,
-    maximumFractionDigits: price >= 1 ? 2 : 8,
-    ...(price < 0.00000001 ? { maximumSignificantDigits: 4 } : {})
-  }).format(price)
-}
-
-/** 为滚动 24 小时变化附加方向符号，涨跌不单凭颜色辨识。 */
-function changeText(value: number): string {
-  if (Math.abs(value) < 0.005) return '0.00%'
-  return `${value > 0 ? '+' : '−'}${Math.abs(value).toFixed(2)}%`
-}
-
-/** 在原生组件中用等宽块字符呈现采样走势；平盘显示居中的水平线。 */
-function sparkline(points: number[]): string {
-  if (points.length < 2) return '—'
-  const min = Math.min(...points)
-  const range = Math.max(...points) - min
-  const glyphs = '▁▂▃▄▅▆▇█'
-  let result = ''
-  const count = Math.min(8, points.length)
-  for (let i = 0; i < count; i++) {
-    const value = points[Math.round(i * (points.length - 1) / (count - 1))]
-    result += glyphs[range === 0 ? 3 : Math.round((value - min) / range * 7)]
-  }
-  return result
-}
 
 /** 合并自选和未完成提醒的交易对，移出自选的币仍可完成已有提醒。 */
 function symbols(): Coin[] {
@@ -351,7 +320,7 @@ function Alerts() {
   )
 }
 
-/** 组装 Orca 原生面板，并用行情源时间戳展示最新有效更新。 */
+/** 组装 Coin Watch 主面板，并用行情源时间戳展示最新有效更新。 */
 export default function Panel() {
   const quotes = read(prices)
   const watched = read(watch)
@@ -364,7 +333,7 @@ export default function Panel() {
     <Stack gap="md">
       <Stack gap="xs">
         <Row justify="between" align="center">
-          <Text size="md" weight="semibold">Spot market</Text>
+          <Text size="md" weight="semibold">Coin Watch</Text>
           <IconButton icon="refresh" label="Refresh prices" tooltip="Refresh prices" variant="outline"
             disabled={isLoading || !symbols().length} onPress={refresh} />
         </Row>

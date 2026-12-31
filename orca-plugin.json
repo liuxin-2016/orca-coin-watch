@@ -3,8 +3,8 @@
   "id": "coin-watch",
   "publisher": "liuxin-2016",
   "name": "Coin Watch",
-  "version": "0.1.1",
-  "description": "Track BTC, ETH, and other spot prices in USDT with 24h changes and trends. Customize your watchlist and get price alerts while the Orca panel is visible.",
+  "version": "0.2.0",
+  "description": "Track Binance spot prices in USDT. Drag coins to reorder the watchlist, open 24-hour line charts and coin details, and set price alerts while Coin Watch is visible.",
   "engines": {
     "orca": ">=1.4.248"
   },
@@ -13,27 +13,33 @@
   "execution": "trusted-worker",
   "pluginApi": 1,
   "main": "src/worker.ts",
+  "capabilities": [{ "kind": "storage:own" }],
   "contributes": {
     "panels": [
       {
         "id": "coin-watch",
         "title": "Coin Watch",
         "icon": "activity",
-        "entry": "src/panel.tsx",
-        "ui": "components"
+        "entry": "src/panel.html",
+        "ui": "html"
       }
     ]
   },
   "icon": "assets/icon.webp",
   "cover": {
     "path": "assets/watchlist.webp",
-    "alt": "Coin Watch in Orca showing BTC, ETH, and four other assets with spot prices in USDT, 24-hour changes, and mini charts."
+    "alt": "Coin Watch showing six sample assets with drag handles, USDT prices, 24-hour changes, and clickable line charts."
   },
   "screenshots": [
     {
       "path": "assets/watchlist.webp",
-      "alt": "Coin Watch in Orca showing BTC, ETH, and four other assets with spot prices in USDT, 24-hour changes, and mini charts.",
-      "caption": "Live Binance USDT quotes in the Orca watchlist."
+      "alt": "Six sample assets in the Coin Watch watchlist with drag handles and 24-hour line charts.",
+      "caption": "Reorder the watchlist and open a coin from its chart. Prices shown are samples."
+    },
+    {
+      "path": "assets/coin-detail.webp",
+      "alt": "Bitcoin detail card with its sample USDT price, percentage change, and a larger 24-hour line chart.",
+      "caption": "Coin details with an enlarged 24-hour chart. Prices shown are samples."
     }
   ]
 }
